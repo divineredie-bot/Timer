@@ -1,0 +1,147 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background:
+    linear-gradient(160deg, rgba(255, 244, 190, 0.9) 0%, rgba(255, 214, 120, 0.45) 22%, rgba(120, 210, 255, 0.35) 48%, rgba(57, 182, 255, 0.7) 100%),
+    linear-gradient(180deg, #87d8ff 0%, #b9ecff 42%, #fff3b0 100%);
+  color: #183153;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(10px);
+  z-index: 0;
+}
+
+body::before {
+  top: -80px;
+  left: -40px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(255, 248, 195, 0.85) 0%, rgba(255, 248, 195, 0) 70%);
+}
+
+body::after {
+  right: -70px;
+  bottom: -90px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(255, 170, 95, 0.35) 0%, rgba(255, 170, 95, 0) 72%);
+}
+
+h1 {
+  margin-bottom: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  font-size: 40px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 4px 18px rgba(255, 255, 255, 0.35);
+}
+
+.timer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 20px;
+  background-color: rgba(255, 255, 255, 0.82);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 14px 30px rgba(24, 49, 83, 0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  min-width: 80px;
+}
+
+.card div {
+  font-size: 2em;
+  font-weight: bold;
+}
+
+.card #days,
+.card #hours,
+.card #minutes,
+.card #seconds {
+  background: linear-gradient(180deg, #ff9f5a 0%, #ff6b6b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 24px rgba(255, 107, 107, 0.18);
+}
+
+.label {
+  font-size: 1em;
+  color: #394c63;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 768px) {
+  .timer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    width: min(100%, 420px);
+  }
+
+  .card {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .timer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .card {
+    padding: 16px;
+    row-gap: 12px;
+  }
+
+  .card div {
+    font-size: 1.75em;
+  }
+}
